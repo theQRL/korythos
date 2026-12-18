@@ -4,6 +4,14 @@
   "author": "The QRL contributors",
   "license": "MIT",
   "homepage": "https://theqrl.org",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/theQRL/korythos.git",
+    "directory": "packages/buidler-core"
+  },
+  "bugs": {
+    "url": "https://github.com/theQRL/korythos/issues"
+  },
   "main": "internal/lib/korythos-lib.js",
   "types": "internal/lib/korythos-lib.d.ts",
   "description": "QRL smart contract development tooling based on upstream v1.3.3.",

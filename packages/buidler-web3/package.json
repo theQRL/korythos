@@ -4,6 +4,14 @@
   "author": "The QRL contributors",
   "license": "MIT",
   "homepage": "https://theqrl.org",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/theQRL/korythos.git",
+    "directory": "packages/buidler-web3"
+  },
+  "bugs": {
+    "url": "https://github.com/theQRL/korythos/issues"
+  },
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "description": "Korythos plugin for using @theqrl/web3",

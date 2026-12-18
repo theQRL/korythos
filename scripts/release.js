@@ -34,6 +34,10 @@ function npm(args, options = {}) {
 
 const LOOKUP_ATTEMPTS = 3;
 
+// How long a publication is waited for until npm serves it.
+const VERIFY_ATTEMPTS = 40;
+const VERIFY_INTERVAL_MS = 15000;
+
 // What npm says of a package: the value that was asked for, or undefined
 // where the registry says that there is no such package or version (404).
 // An answer that says neither, as when the registry cannot be reached, is
@@ -119,19 +123,27 @@ const tag = option("publish");
 const otp = option("otp");
 
 if (flags.includes("--verify")) {
-  // npm's CDN can lag the publish.
+  // npm takes a publication in at once and serves it later: "may take a few
+  // minutes to become available", and it has taken more than three. Each
+  // package is waited for up to ten minutes.
   for (const { name } of manifests) {
     let served = false;
-    for (let attempt = 1; attempt <= 10 && !served; attempt++) {
+    for (let attempt = 1; attempt <= VERIFY_ATTEMPTS && !served; attempt++) {
       served = isOnNpm(name, version);
       if (!served) {
-        console.log(`${name} not yet visible (attempt ${attempt}/10)`);
-        sleep(15000);
+        console.log(
+          `${name} not yet visible (attempt ${attempt}/${VERIFY_ATTEMPTS})`
+        );
+        if (attempt < VERIFY_ATTEMPTS) {
+          sleep(VERIFY_INTERVAL_MS);
+        }
       }
     }
     if (!served) {
       fail(
-        `${name}@${version} is not served by the registry. Run the release again: what was published is left as it is.`
+        `${name}@${version} is not served by the registry after ${
+          (VERIFY_ATTEMPTS * VERIFY_INTERVAL_MS) / 60000
+        } minutes. Run the release again: what was published is left as it is.`
       );
     }
     console.log(`${name}@${version} is on npm`);

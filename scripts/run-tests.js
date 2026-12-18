@@ -1,10 +1,7 @@
-const { spawnSync } = require("child_process");
-const shell = require("shelljs");
+const { execSync, spawnSync } = require("child_process");
 
 process.env.FORCE_COLOR = "3";
 process.env.TS_NODE_TRANSPILE_ONLY = "true";
-
-shell.config.fatal = true;
 
 function getTestArgsOrDefaults() {
   const testNodeArgs = process.argv.slice(2);
@@ -22,8 +19,9 @@ function getTestArgsOrDefaults() {
   return testNodeArgs;
 }
 
-shell.exec("npm run build");
-shell.exec("npm run build-test");
+// Either throws, and ends the run, if it fails.
+execSync("npm run build", { stdio: "inherit" });
+execSync("npm run build-test", { stdio: "inherit" });
 
 const spawnOptions = {
   shell: process.platform === "win32",

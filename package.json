@@ -12,14 +12,11 @@
     "@types/minimatch": "3.0.5",
     "@types/mocha": "^5.2.6",
     "@types/node": "^8.10.44",
-    "@types/shelljs": "0.8.6",
     "chai": "^4.2.0",
-    "lerna": "^3.13.4",
     "mocha": "^12.0.3",
     "nyc": "^14.1.0",
     "prettier": "2.0.5",
     "rimraf": "^3.0.2",
-    "shelljs": "^0.8.3",
     "source-map-support": "^0.5.13",
     "ts-node": "^8.1.0",
     "tslint": "^5.16.0",
@@ -29,13 +26,13 @@
     "typescript": "~3.8.3"
   },
   "scripts": {
-    "build": "lerna exec -- npm run build",
-    "build-test": "lerna exec -- npm run build-test",
+    "build": "npm run build --workspaces",
+    "build-test": "npm run build-test --workspaces",
     "watch": "tsc --build --watch packages/*/src",
-    "clean": "lerna exec -- npm run clean",
+    "clean": "npm run clean --workspaces",
     "test": "node scripts/run-tests.js",
-    "lint": "lerna exec --no-bail -- npm run lint",
-    "lint:fix": "lerna exec -- npm run lint:fix"
+    "lint": "npm run lint --workspaces",
+    "lint:fix": "npm run lint:fix --workspaces"
   },
   "dependencies": {}
 }
